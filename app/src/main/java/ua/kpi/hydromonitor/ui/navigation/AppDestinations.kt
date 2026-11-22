@@ -1,0 +1,101 @@
+package ua.kpi.hydromonitor.ui.navigation
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Analytics
+import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.Sensors
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
+import ua.kpi.hydromonitor.model.Permission
+import ua.kpi.hydromonitor.model.UserRole
+import ua.kpi.hydromonitor.ui.screens.account.access.SecureAccessScreen
+
+/** Підекран розділу. [content] отримує id тривоги, якщо застосунок відкрили зі сповіщення. */
+class SubScreen(
+    val key: String,
+    val title: String,
+    val requiredPermission: Permission? = null,
+    val content: @Composable (alertId: Int?) -> Unit
+)
+
+/** Розділ нижньої навігації. [requiredPermission] = null — розділ доступний будь-якій ролі. */
+class Section(
+    val route: String,
+    val title: String,
+    val icon: ImageVector,
+    val subScreens: List<SubScreen>,
+    val requiredPermission: Permission? = null
+) {
+    fun isAllowed(role: UserRole): Boolean = requiredPermission == null || role.has(requiredPermission)
+
+    fun visibleSubScreens(role: UserRole): List<SubScreen> =
+        subScreens.filter { it.requiredPermission == null || role.has(it.requiredPermission) }
+}
+
+object Destinations {
+    const val ARG_TAB = "tab"
+    const val ACCOUNT = "account"
+
+    val overview = Section(
+        route = "overview",
+        title = "Огляд",
+        icon = Icons.Default.Dashboard,
+        subScreens = listOf(
+        )
+    )
+
+    val cascade = Section(
+        route = "cascade",
+        title = "Каскад",
+        icon = Icons.Default.Hub,
+        subScreens = listOf(
+        )
+    )
+
+    val control = Section(
+        route = "control",
+        title = "Керування",
+        icon = Icons.Default.Tune,
+        subScreens = listOf(
+        ),
+        requiredPermission = Permission.CONTROL_GATES
+    )
+
+    val analytics = Section(
+        route = "analytics",
+        title = "Аналітика",
+        icon = Icons.Default.Analytics,
+        subScreens = listOf(
+        )
+    )
+
+    val sensors = Section(
+        route = "sensors",
+        title = "Датчики",
+        icon = Icons.Default.Sensors,
+        subScreens = listOf(
+        )
+    )
+
+    val account = Section(
+        route = ACCOUNT,
+        title = "Обліковий запис",
+        icon = Icons.Default.AccountCircle,
+        subScreens = listOf(
+            SubScreen("access", "Сесія і доступ") { SecureAccessScreen() },
+        )
+    )
+
+    val bottomBar = listOf(overview, cascade, control, analytics, sensors)
+    val all = bottomBar + account
+
+    fun visibleBottomBar(role: UserRole): List<Section> = bottomBar.filter { it.isAllowed(role) }
+
+    const val ALERTS_TAB = "alerts"
+
+    fun route(section: Section, tab: String? = null): String =
+        if (tab == null) section.route else "${section.route}?$ARG_TAB=$tab"
+}
