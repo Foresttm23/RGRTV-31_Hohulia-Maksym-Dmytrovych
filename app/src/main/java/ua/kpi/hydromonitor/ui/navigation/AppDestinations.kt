@@ -11,7 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import ua.kpi.hydromonitor.model.Permission
 import ua.kpi.hydromonitor.model.UserRole
+import ua.kpi.hydromonitor.ui.screens.overview.level.WaterLevelScreen
 import ua.kpi.hydromonitor.ui.screens.account.access.SecureAccessScreen
+import ua.kpi.hydromonitor.ui.screens.control.calculator.HydroCalculatorScreen
+import ua.kpi.hydromonitor.ui.screens.overview.dashboard.DashboardScreen
+import ua.kpi.hydromonitor.ui.screens.account.register.AuthRegistrationScreen
 
 /** Підекран розділу. [content] отримує id тривоги, якщо застосунок відкрили зі сповіщення. */
 class SubScreen(
@@ -44,6 +48,8 @@ object Destinations {
         title = "Огляд",
         icon = Icons.Default.Dashboard,
         subScreens = listOf(
+            SubScreen("dashboard", "Дашборд") { DashboardScreen() },
+            SubScreen("level", "Рівень води") { WaterLevelScreen() },
         )
     )
 
@@ -60,6 +66,7 @@ object Destinations {
         title = "Керування",
         icon = Icons.Default.Tune,
         subScreens = listOf(
+            SubScreen("calculator", "Калькулятор") { HydroCalculatorScreen() }
         ),
         requiredPermission = Permission.CONTROL_GATES
     )
@@ -86,6 +93,7 @@ object Destinations {
         icon = Icons.Default.AccountCircle,
         subScreens = listOf(
             SubScreen("access", "Сесія і доступ") { SecureAccessScreen() },
+            SubScreen("register", "Реєстрація оператора") { AuthRegistrationScreen() }
         )
     )
 
