@@ -16,6 +16,10 @@ import ua.kpi.hydromonitor.ui.screens.account.access.SecureAccessScreen
 import ua.kpi.hydromonitor.ui.screens.control.calculator.HydroCalculatorScreen
 import ua.kpi.hydromonitor.ui.screens.overview.dashboard.DashboardScreen
 import ua.kpi.hydromonitor.ui.screens.account.register.AuthRegistrationScreen
+import ua.kpi.hydromonitor.ui.screens.overview.gates.GateStatusScreen
+import ua.kpi.hydromonitor.ui.screens.control.balance.WaterBalanceScreen
+import ua.kpi.hydromonitor.ui.screens.control.spillway.SpillwayControlScreen
+import ua.kpi.hydromonitor.ui.screens.overview.operations.OperationsScreen
 
 /** Підекран розділу. [content] отримує id тривоги, якщо застосунок відкрили зі сповіщення. */
 class SubScreen(
@@ -50,6 +54,8 @@ object Destinations {
         subScreens = listOf(
             SubScreen("dashboard", "Дашборд") { DashboardScreen() },
             SubScreen("level", "Рівень води") { WaterLevelScreen() },
+            SubScreen("locks", "Шлюзи") { GateStatusScreen() },
+            SubScreen("operations", "Журнал операцій") { OperationsScreen() }
         )
     )
 
@@ -66,6 +72,8 @@ object Destinations {
         title = "Керування",
         icon = Icons.Default.Tune,
         subScreens = listOf(
+            SubScreen("spillway", "Затвори") { SpillwayControlScreen() },
+            SubScreen("balance", "Водний баланс") { WaterBalanceScreen() },
             SubScreen("calculator", "Калькулятор") { HydroCalculatorScreen() }
         ),
         requiredPermission = Permission.CONTROL_GATES
