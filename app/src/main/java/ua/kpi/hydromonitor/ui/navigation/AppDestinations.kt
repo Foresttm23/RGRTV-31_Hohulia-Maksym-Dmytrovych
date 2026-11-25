@@ -12,7 +12,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import ua.kpi.hydromonitor.model.Permission
 import ua.kpi.hydromonitor.model.UserRole
 import ua.kpi.hydromonitor.ui.screens.overview.level.WaterLevelScreen
+import ua.kpi.hydromonitor.ui.screens.analytics.forecast.CascadeForecastScreen
 import ua.kpi.hydromonitor.ui.screens.account.access.SecureAccessScreen
+import ua.kpi.hydromonitor.ui.screens.analytics.network.NetworkErrorsScreen
 import ua.kpi.hydromonitor.ui.screens.control.calculator.HydroCalculatorScreen
 import ua.kpi.hydromonitor.ui.screens.overview.dashboard.DashboardScreen
 import ua.kpi.hydromonitor.ui.screens.account.register.AuthRegistrationScreen
@@ -20,6 +22,7 @@ import ua.kpi.hydromonitor.ui.screens.overview.gates.GateStatusScreen
 import ua.kpi.hydromonitor.ui.screens.control.balance.WaterBalanceScreen
 import ua.kpi.hydromonitor.ui.screens.control.spillway.SpillwayControlScreen
 import ua.kpi.hydromonitor.ui.screens.overview.operations.OperationsScreen
+import ua.kpi.hydromonitor.ui.screens.analytics.gauges.ReservoirJournalScreen
 
 /** Підекран розділу. [content] отримує id тривоги, якщо застосунок відкрили зі сповіщення. */
 class SubScreen(
@@ -84,6 +87,9 @@ object Destinations {
         title = "Аналітика",
         icon = Icons.Default.Analytics,
         subScreens = listOf(
+            SubScreen("inflow", "Прогноз притоку") { CascadeForecastScreen() },
+            SubScreen("gauges", "Гідропости") { ReservoirJournalScreen() },
+            SubScreen("network", "Діагностика мережі") { NetworkErrorsScreen() }
         )
     )
 
