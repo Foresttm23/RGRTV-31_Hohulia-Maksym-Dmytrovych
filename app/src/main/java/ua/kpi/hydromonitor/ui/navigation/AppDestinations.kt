@@ -15,6 +15,10 @@ import ua.kpi.hydromonitor.ui.screens.overview.level.WaterLevelScreen
 import ua.kpi.hydromonitor.ui.screens.analytics.forecast.CascadeForecastScreen
 import ua.kpi.hydromonitor.ui.screens.account.access.SecureAccessScreen
 import ua.kpi.hydromonitor.ui.screens.analytics.network.NetworkErrorsScreen
+import ua.kpi.hydromonitor.ui.screens.sensors.streams.SensorStreamsScreen
+import ua.kpi.hydromonitor.ui.screens.cascade.list.HydroObjectListScreen
+import ua.kpi.hydromonitor.ui.screens.cascade.search.HydroObjectSearchScreen
+import ua.kpi.hydromonitor.ui.screens.cascade.map.HydroMapScreen
 import ua.kpi.hydromonitor.ui.screens.control.calculator.HydroCalculatorScreen
 import ua.kpi.hydromonitor.ui.screens.overview.dashboard.DashboardScreen
 import ua.kpi.hydromonitor.ui.screens.account.register.AuthRegistrationScreen
@@ -67,6 +71,9 @@ object Destinations {
         title = "Каскад",
         icon = Icons.Default.Hub,
         subScreens = listOf(
+            SubScreen("list", "Об'єкти") { HydroObjectListScreen() },
+            SubScreen("search", "Пошук") { HydroObjectSearchScreen() },
+            SubScreen("map", "Мапа") { HydroMapScreen() }
         )
     )
 
@@ -98,6 +105,7 @@ object Destinations {
         title = "Датчики",
         icon = Icons.Default.Sensors,
         subScreens = listOf(
+            SubScreen("streams", "Потоки") { SensorStreamsScreen() },
         )
     )
 
