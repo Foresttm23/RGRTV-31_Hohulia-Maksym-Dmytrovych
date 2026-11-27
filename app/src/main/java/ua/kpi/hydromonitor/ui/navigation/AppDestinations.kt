@@ -19,7 +19,11 @@ import ua.kpi.hydromonitor.ui.screens.sensors.streams.SensorStreamsScreen
 import ua.kpi.hydromonitor.ui.screens.cascade.list.HydroObjectListScreen
 import ua.kpi.hydromonitor.ui.screens.cascade.search.HydroObjectSearchScreen
 import ua.kpi.hydromonitor.ui.screens.cascade.map.HydroMapScreen
+import ua.kpi.hydromonitor.ui.screens.sensors.panel.SensorPanelScreen
+import ua.kpi.hydromonitor.ui.screens.sensors.alerts.NotificationsScreen
+import ua.kpi.hydromonitor.ui.screens.analytics.charts.EnergyChartsScreen
 import ua.kpi.hydromonitor.ui.screens.control.calculator.HydroCalculatorScreen
+import ua.kpi.hydromonitor.ui.screens.sensors.tilt.TiltScreen
 import ua.kpi.hydromonitor.ui.screens.overview.dashboard.DashboardScreen
 import ua.kpi.hydromonitor.ui.screens.account.register.AuthRegistrationScreen
 import ua.kpi.hydromonitor.ui.screens.overview.gates.GateStatusScreen
@@ -94,6 +98,7 @@ object Destinations {
         title = "Аналітика",
         icon = Icons.Default.Analytics,
         subScreens = listOf(
+            SubScreen("charts", "Графіки") { EnergyChartsScreen() },
             SubScreen("inflow", "Прогноз притоку") { CascadeForecastScreen() },
             SubScreen("gauges", "Гідропости") { ReservoirJournalScreen() },
             SubScreen("network", "Діагностика мережі") { NetworkErrorsScreen() }
@@ -105,7 +110,10 @@ object Destinations {
         title = "Датчики",
         icon = Icons.Default.Sensors,
         subScreens = listOf(
+            SubScreen("panel", "Панель") { SensorPanelScreen() },
             SubScreen("streams", "Потоки") { SensorStreamsScreen() },
+            SubScreen("tilt", "Вібрація агрегату") { TiltScreen() },
+            SubScreen(ALERTS_TAB, "Сповіщення") { alertId -> NotificationsScreen(alertId) }
         )
     )
 
